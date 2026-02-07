@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('../navbar') %>
+
+<h1>Edit Student</h1>
+
+<form action="/students/<%= student._id %>/edit" method="post">
+
+  <label for="studentName">Student Name</label>
+  <input
+    id="studentName"
+    name="studentName"
+    type="text"
+    value="<%= student.studentName %>"
+    required
+  />
+
+  <label for="studentId">Student ID</label>
+  <input
+    id="studentId"
+    name="studentId"
+    type="text"
+    value="<%= student.studentId %>"
+    required
+  />
+
+  <label for="email">Email</label>
+  <input
+    id="email"
+    name="email"
+    type="email"
+    value="<%= student.email %>"
+    required
+  />
+
+  <label for="gender">Gender</label>
+  <select id="gender" name="gender" required>
+    <option value="Male" <%= student.gender === "Male" ? "selected" : "" %>>Male</option>
+    <option value="Female" <%= student.gender === "Female" ? "selected" : "" %>>Female</option>
+  </select>
+
+  <label for="age">Age</label>
+  <input
+    id="age"
+    name="age"
+    type="number"
+    min="18"
+    max="40"
+    value="<%= student.age %>"
+    required
+  />
+
+  <button type="submit">Update</button>
+</form>
+
+
+</body>
+</html>

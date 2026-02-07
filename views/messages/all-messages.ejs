@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>All Messages</h1>
+    
+    <% allMessages.forEach((oneMessage)=>{ %>
+  <p>Student: <%= oneMessage.student ? oneMessage.student.studentName : "No student" %></p>
+  <p>Message: <%= oneMessage.messageText %></p>
+
+  <a href="/messages/<%= oneMessage._id %>">View</a> |
+  <a href="/messages/<%= oneMessage._id %>/edit">Edit</a>
+
+  <form action="/messages/<%= oneMessage._id %>/delete" method="post" style="display:inline;">
+    <button type="submit">Delete</button>
+  </form>
+
+  <hr>
+<% }) %>
+
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+<div>
+        <% if(user){ %>
+        <p>Welcome <%= user.username %></p>
+        <a href="/auth/sign-out">Sign out</a>
+
+        <% } else{ %>
+        <a href="/auth/sign-in">Sign in</a>
+        <a href="/auth/sign-up">Sign up</a>
+
+        <% } %>
+
+        <a href="/students">All Students</a>
+        <a href="/students/new">Create New Student</a>
+        <a href="/messages/new">Create New Message</a>
+    </div>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/student-details.css">
+</head>
+<body>
+    <%- include('../navbar') %>
+    <h1 id="header">Student Details</h1>
+    <p>Studentname: <%= student.studentName %></p>
+    <p>StudentId: <%= student.studentId %></p>
+    <p>Email: <%= student.email %></p>
+    <p>Gender: <%= student.gender %></p>
+    <p>Age: <%= student.age %></p>
+    <a href="/students">Go back to students</a>
+    <br>
+    <a href="/students/<%= student._id %>/edit">Edit Student</a>
+    <br><br>
+
+    <form action="/students/delete/<%= student._id %>" method="post">
+        <button>Delete Student</button>
+    </form>
+
+    <h2>All Messages in student</h2>
+    <% messages.forEach((oneMessage)=>{ %>
+        <p>Message Text: <%= oneMessage.messageText %></p>
+        <p>Student: <%= oneMessage.student.studentName %></p>
+
+    <% }) %>
+
+    
+</body>
+</html>

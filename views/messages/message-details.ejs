@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message Details</title>
+</head>
+<body>
+  <h1>Message Details</h1>
+
+  <p><strong>Message:</strong> <%= message.messageText %></p>
+
+  <% if (message.student) { %>
+    <p><strong>Student:</strong> <%= message.student.studentName %></p>
+  <% } %>
+
+  <a href="/messages/<%= message._id %>/edit">Edit</a>
+
+  <form action="/messages/<%= message._id %>/delete" method="post" style="margin-top: 10px;">
+    <button type="submit">Delete</button>
+  </form>
+
+  <br>
+  <a href="/messages">Back to all messages</a>
+</body>
+</html>

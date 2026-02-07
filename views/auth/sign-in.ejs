@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <%- include('../navbar') %>
+
+        <h1>Sign In</h1>
+
+        <form action="/auth/sign-in" method="post">
+
+            <label for="name">Name:</label>
+            <input name="username" type="text" required>
+
+            <label for="password">Password:</label>
+            <input name="password" type="password" required>
+
+            <button type="submit">Sign In</button>
+        </form>
+    
+</body>
+</html>

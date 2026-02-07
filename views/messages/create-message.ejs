@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Create new Message</h1>
+
+
+    <form action="/messages" method="post">
+        <label for="messageText">Message Text</label>
+        <input name="messageText" type="text">
+
+        <label for="student">Student: </label>
+        <select name="student" id="student" type="text">
+
+            <% allStudents.forEach((oneStudent)=>{ %>
+                <option value="<%= oneStudent._id %>"><%= oneStudent.studentName %></option>
+            <% }) %>
+  
+        </select>
+
+        <button>Create Message</button>
+
+    </form>
+</body>
+</html>

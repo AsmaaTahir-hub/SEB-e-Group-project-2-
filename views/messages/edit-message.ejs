@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Message</title>
+</head>
+<body>
+  <h1>Edit Message</h1>
+
+  <form action="/messages/<%= message._id %>/edit" method="post">
+    <label for="messageText">Message Text</label>
+    <input
+      id="messageText"
+      name="messageText"
+      type="text"
+      minlength="5"
+      maxlength="500"
+      value="<%= message.messageText %>"
+      required
+    >
+
+    <label for="student">Student</label>
+    <select name="student" id="student" required>
+      <% allStudents.forEach((oneStudent)=>{ %>
+        <option value="<%= oneStudent._id %>"
+          <%= String(oneStudent._id) === String(message.student) ? "selected" : "" %>>
+          <%= oneStudent.studentName %>
+        </option>
+      <% }) %>
+    </select>
+
+    <button type="submit">Update</button>
+  </form>
+
+  <br>
+  <a href="/messages/<%= message._id %>">Cancel</a>
+</body>
+</html>
