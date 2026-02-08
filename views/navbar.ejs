@@ -1,15 +1,27 @@
-<div>
-        <% if(user){ %>
-        <p>Welcome <%= user.username %></p>
-        <a href="/auth/sign-out">Sign out</a>
+<div class="navbar">
+  <div class="navbar-inner">
 
-        <% } else{ %>
-        <a href="/auth/sign-in">Sign in</a>
-        <a href="/auth/sign-up">Sign up</a>
-
-        <% } %>
-
+    <% if (user) { %>
+      <!-- Logged-in user -->
+      <div class="nav-left">
+        <span class="nav-welcome">Welcome <%= user.username %></span>
         <a href="/students">All Students</a>
-        <a href="/students/new">Create New Student</a>
-        <a href="/messages/new">Create New Message</a>
-    </div>
+        <a href="/students/new">Create Student</a>
+        <a href="/messages">All Messages</a>
+        <a href="/messages/new">Create Message</a>
+      </div>
+
+      <div class="nav-right">
+        <a href="/auth/sign-out">Sign Out</a>
+      </div>
+
+    <% } else { %>
+      <!-- Guest user -->
+      <div class="nav-left">
+        <a href="/auth/sign-in">Sign In</a>
+        <a href="/auth/sign-up">Sign Up</a>
+      </div>
+    <% } %>
+
+  </div>
+</div>

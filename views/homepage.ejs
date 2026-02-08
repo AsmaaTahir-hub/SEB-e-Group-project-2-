@@ -4,9 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <%- include('navbar') %>
-    <h1>Welcome to SEB e-Group</h1>
+
+<div class="home-container">
+    <div class="home-box">
+         <span class="home-tagline">Welcome to</span> 
+
+    <h1>Software Engineering Bootcamp<br>Online Group Platform</h1>
+     <p class="home-quote">"Connect, Engage, and Grow".</p>
+    
+    <div class="home-actions">
+      <a href="/auth/sign-in" class="btn btn-primary">Sign In</a>
+      <a href="/auth/sign-up" class="btn btn-outline">Sign Up</a>
+    </div>
+    </div>
+  </div>
 </body>
 </html>

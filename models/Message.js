@@ -6,7 +6,7 @@ const messageSchema = new mongoose.Schema(
         messageText: {
             type: String,
             required: true,
-            minlength: 5,
+            minlength: 1,
             maxlength: 500,
         },
 
